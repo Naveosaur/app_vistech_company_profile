@@ -1,0 +1,233 @@
+/* ================================================================
+   Visio Techno — Custom CSS
+   Complements Tailwind CDN with patterns not available via utilities
+   ================================================================ */
+
+/* === Base === */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #0D0D1A;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Exo 2', sans-serif;
+}
+
+/* === Lenis scroll fix === */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+
+/* === Selection === */
+::selection { background: #00AEEF; color: #0D0D1A; }
+
+/* === Scrollbar === */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0D0D1A; }
+::-webkit-scrollbar-thumb { background: #2E2D8F; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00AEEF; }
+
+/* ================================================================
+   CIRCUIT BOARD BACKGROUND (Services section)
+   ================================================================ */
+.circuit-bg {
+    background-image:
+        repeating-linear-gradient(0deg,   transparent, transparent 40px, rgba(46,45,143,0.04) 40px, rgba(46,45,143,0.04) 41px),
+        repeating-linear-gradient(90deg,  transparent, transparent 40px, rgba(0,174,239,0.03) 40px, rgba(0,174,239,0.03) 41px);
+}
+
+/* ================================================================
+   FLOATING LABEL INPUTS
+   ================================================================ */
+.floating-label-group { position: relative; }
+
+.floating-input {
+    font-family: 'DM Sans', sans-serif;
+}
+
+.floating-label {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.875rem;
+    color: #6b7280;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    background: transparent;
+    padding: 0 2px;
+}
+
+/* Move label up when input is focused or filled */
+.floating-input:focus ~ .floating-label,
+.floating-input:not(:placeholder-shown) ~ .floating-label {
+    top: 12px;
+    transform: translateY(0);
+    font-size: 0.7rem;
+    color: #00AEEF;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Textarea: label at top */
+textarea.floating-input ~ .floating-label { top: 20px; transform: translateY(0); }
+textarea.floating-input:focus ~ .floating-label,
+textarea.floating-input:not(:placeholder-shown) ~ .floating-label {
+    top: 10px;
+    font-size: 0.7rem;
+}
+
+/* Select: always show label at top (has value) */
+select.floating-input ~ .floating-label {
+    top: 10px;
+    transform: translateY(0);
+    font-size: 0.7rem;
+    color: #00AEEF;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* ================================================================
+   SPLITTING.JS — Character animations
+   ================================================================ */
+[data-splitting] .char {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+/* ================================================================
+   NAVBAR TRANSITION CLASSES
+   ================================================================ */
+#navbar {
+    transition: background-color 0.3s ease, backdrop-filter 0.3s ease,
+                border-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ================================================================
+   THREE.JS CANVASES
+   ================================================================ */
+#hero-canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+#contact-canvas {
+    display: block;
+}
+
+/* ================================================================
+   SWIPER TESTIMONIALS — Custom bullets
+   ================================================================ */
+.testimonials-swiper .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    background: rgba(255,255,255,0.3);
+    opacity: 1;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+.testimonials-swiper .swiper-pagination-bullet-active {
+    background: #00AEEF;
+    width: 24px;
+}
+
+/* ================================================================
+   PORTFOLIO — Project card image
+   ================================================================ */
+.project-overlay {
+    transition: opacity 0.4s ease;
+}
+
+/* ================================================================
+   LINE CLAMP
+   ================================================================ */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ================================================================
+   ABOUT SECTION — Diagonal clip-path
+   ================================================================ */
+#about {
+    margin-top: -60px;
+    padding-top: calc(60px + 6rem);
+    padding-bottom: calc(60px + 6rem);
+}
+
+/* ================================================================
+   GRADIENT TEXT UTILITY
+   ================================================================ */
+.gradient-text {
+    background: linear-gradient(135deg, #2E2D8F, #00AEEF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ================================================================
+   GLOW UTILITIES
+   ================================================================ */
+.glow-cyan  { box-shadow: 0 0 30px rgba(0, 174, 239, 0.25); }
+.glow-indigo { box-shadow: 0 0 30px rgba(46, 45, 143, 0.3); }
+
+/* ================================================================
+   AOS OVERRIDES (ensure visible on reduced-motion)
+   ================================================================ */
+@media (prefers-reduced-motion: reduce) {
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    [data-splitting] .char {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* ================================================================
+   RESPONSIVE FIXES
+   ================================================================ */
+@media (max-width: 640px) {
+    h1 { font-size: 2.5rem !important; }
+    h2 { font-size: 2rem !important; }
+    #hero { min-height: 100svh; }
+}
+
+/* ================================================================
+   CUSTOM ANIMATIONS
+   ================================================================ */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+}
+
+.cursor-blink::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    color: #00AEEF;
+    margin-left: 2px;
+}
+
+/* ================================================================
+   FOOTER GRADIENT TOP BORDER
+   ================================================================ */
+#footer {
+    position: relative;
+}
